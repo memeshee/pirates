@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cinder Reaches — a pirate game on a charted sea</title>
+<style>
+  :root { color-scheme: dark; --ink:#e8e3d6; --accent:#e9b55b; --red:#d0604f; --panel:#0b1a1fcc; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#050f12; }
+  body { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color:var(--ink); }
+  #stage { position:absolute; inset:0; display:grid; place-items:center; }
+  #wrap { position:relative; width:min(100vw, calc(100vh * 16 / 9)); aspect-ratio:16/9; }
+  #game { position:absolute; inset:0; width:100%; height:100%; background:#08171c; }
+  .hud { position:absolute; pointer-events:none; text-transform:uppercase; letter-spacing:.14em; font-size:12px; }
+  #title { top:18px; left:50%; transform:translateX(-50%); text-align:center; text-transform:none; letter-spacing:.3em; font-size:13px; color:#cfc7b4; }
+  #title b { display:block; font-family:Georgia, "Times New Roman", serif; font-weight:600; letter-spacing:.18em; font-size:19px; color:var(--ink); }
+  #wind { top:18px; right:20px; text-align:right; line-height:1.7; color:#bfd3cf; }
+  #wind .rose { display:inline-block; width:46px; height:46px; margin-bottom:4px; }
+  #panel { left:20px; bottom:20px; width:250px; padding:12px 14px; background:var(--panel); border:1px solid #2c4a4e; }
+  #panel h3 { margin:0 0 8px; font-size:11px; letter-spacing:.22em; color:var(--accent); font-weight:600; }
+  #panel .row { display:flex; justify-content:space-between; gap:10px; line-height:1.65; color:#c9cfc7; white-space:nowrap; font-size:11px; }
+  #panel .row b { color:var(--ink); font-weight:600; }
+  .bar { margin-top:8px; height:7px; border:1px solid #3c5a5e; background:#0a1518; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,#8f3f33,#e9b55b); }
+  #trade { right:20px; bottom:20px; width:250px; padding:12px 14px; background:var(--panel); border:1px solid #2c4a4e; display:none; }
+  #trade h3 { margin:0 0 8px; font-size:11px; letter-spacing:.22em; color:var(--accent); font-weight:600; }
+  #trade .row { display:flex; justify-content:space-between; line-height:1.75; color:#c9cfc7; }
+  #trade .row b { color:var(--ink); font-weight:600; }
+  #trade .hint { margin-top:8px; color:#8ea7a3; text-transform:none; letter-spacing:.04em; font-size:11px; }
+  #keys { bottom:20px; left:50%; transform:translateX(-50%); color:#9db3ae; text-transform:none; letter-spacing:.06em; font-size:12px; }
+  #keys b { color:var(--accent); font-weight:600; }
+  #banner { top:46%; left:50%; transform:translate(-50%,-50%); text-align:center; display:none; }
+  #banner .big { font-family:Georgia, serif; font-size:52px; letter-spacing:.2em; color:var(--ink); }
+  #banner .sub { margin-top:10px; color:#c9bfa8; letter-spacing:.18em; }
+  #vignette { position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 180px 40px #03101499; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="vignette"></div>
+  <div id="title" class="hud">the charted sea of<b>The Cinder Reaches</b></div>
+  <div id="wind" class="hud"><svg class="rose" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="none" stroke="#4c6d70"/><path id="windArrow" d="M23 6 L28 26 L23 22 L18 26 Z" fill="#e9b55b"/></svg><div id="windText">wind —</div></div>
+  <div id="panel" class="hud">
+    <h3>Crew &amp; cargo</h3>
+    <div class="row"><span>crew</span><b id="hudCrew">24 / 30</b></div>
+    <div class="row"><span>gold</span><b id="hudGold">180</b></div>
+    <div class="row"><span>cargo</span><b id="hudCargo">rum 6 · silk 4 · spice 2</b></div>
+    <div class="row"><span>hull</span><b id="hudHull">100</b></div>
+    <div class="bar"><i id="hullBar" style="width:100%"></i></div>
+  </div>
+  <div id="trade" class="hud">
+    <h3>Port Cinder — harbour</h3>
+    <div class="row"><span>sell rum</span><b>+22 gold</b></div>
+    <div class="row"><span>sell silk</span><b>+35 gold</b></div>
+    <div class="row"><span>sell spice</span><b>+48 gold</b></div>
+    <div class="row"><span>take on crew</span><b>−10 gold</b></div>
+    <div class="hint">F to put to sea</div>
+  </div>
+  <div id="keys" class="hud"><b>A D</b> helm · <b>W S</b> sail · <b>Q E</b> broadside · <b>F</b> dock · <b>M</b> chart · <b>R</b> new voyage</div>
+  <div id="banner" class="hud"><div class="big" id="bannerBig">Prize taken</div><div class="sub" id="bannerSub">the Sea Warden strikes her colours — R for a new voyage</div></div>
+</div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
